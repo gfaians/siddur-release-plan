@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siddur Lev Shalem — Release Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1b2233;
+    --ink-soft:#475068;
+    --paper:#f7f3ea;
+    --card:#fffdf8;
+    --line:#e4ddcd;
+    --line-strong:#d4cab2;
+    --indigo:#26324c;
+    --twilight-1:#1c2336;
+    --twilight-2:#33415f;
+    --gold:#9c7a2b;
+    --gold-bright:#c2a04c;
+    --serif:'Frank Ruhl Libre', Georgia, 'Times New Roman', serif;
+    --sans:'Inter', system-ui, -apple-system, Segoe UI, sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 28px;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(120% 90% at 80% -10%, rgba(194,160,76,0.22), transparent 55%),
+      linear-gradient(165deg, var(--twilight-2) 0%, var(--twilight-1) 70%);
+    color:#f3ecdd;
+    padding:74px 0 64px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+    background:linear-gradient(90deg,transparent,var(--gold-bright),transparent);
+    opacity:.5;
+  }
+  .eyebrow{
+    font-family:var(--sans);
+    font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--gold-bright);margin:0 0 22px;
+  }
+  .hero h1{
+    font-family:var(--serif);font-weight:900;
+    font-size:clamp(38px,7vw,62px);line-height:1.02;margin:0 0 6px;letter-spacing:-.01em;
+  }
+  .hero .heb{
+    font-family:var(--serif);direction:rtl;
+    font-size:clamp(22px,4vw,30px);font-weight:500;color:rgba(243,236,221,.66);
+    margin:0 0 28px;
+  }
+  .hero p{
+    max-width:54ch;font-size:18px;color:rgba(243,236,221,.85);margin:0;
+  }
+  .hero .span{
+    margin-top:30px;display:inline-flex;gap:10px;align-items:baseline;
+    font-family:var(--sans);font-size:13px;letter-spacing:.04em;color:rgba(243,236,221,.7);
+    border:1px solid rgba(194,160,76,.4);border-radius:999px;padding:8px 16px;
+  }
+  .hero .span b{color:var(--gold-bright);font-weight:600;}
+
+  /* ---------- Intro ---------- */
+  .intro{padding:54px 0 8px;}
+  .intro p{max-width:62ch;color:var(--ink-soft);margin:0 0 18px;}
+  .intro p strong{color:var(--ink);font-weight:600;}
+
+  /* ---------- Section label ---------- */
+  .label{
+    font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--gold);
+    display:flex;align-items:center;gap:14px;margin:48px 0 26px;
+  }
+  .label::after{content:"";flex:1;height:1px;background:var(--line-strong);}
+
+  /* ---------- Release cards ---------- */
+  .release{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:30px 32px 32px;
+    margin-bottom:22px;
+    position:relative;
+  }
+  .release-top{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    gap:24px;flex-wrap:wrap;border-bottom:1px solid var(--line);
+    padding-bottom:22px;margin-bottom:22px;
+  }
+  /* interlinear header — echoes the app's own Hebrew-above, English-below reading layout */
+  .interlinear{display:flex;align-items:flex-start;gap:18px;}
+  .ord{
+    font-family:var(--serif);font-weight:700;font-size:30px;color:var(--gold);
+    direction:rtl;line-height:1;padding-top:6px;min-width:30px;text-align:center;
+  }
+  .titles .heb{
+    font-family:var(--serif);direction:rtl;font-size:21px;font-weight:500;
+    color:var(--gold);line-height:1;margin-bottom:5px;
+  }
+  .titles .en{
+    font-family:var(--serif);font-weight:700;font-size:25px;color:var(--ink);
+    line-height:1.1;margin:0;letter-spacing:-.01em;
+  }
+  .titles .sub{font-family:var(--sans);font-size:13.5px;color:var(--ink-soft);margin-top:4px;}
+
+  .date-chip{
+    text-align:right;flex-shrink:0;
+  }
+  .date-chip .k{
+    font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.13em;
+    text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:3px;
+  }
+  .date-chip .d{
+    font-family:var(--serif);font-size:22px;font-weight:700;color:var(--indigo);white-space:nowrap;
+  }
+
+  .release .lead{margin:0 0 16px;color:var(--ink);}
+  .release ul{margin:0 0 18px;padding:0;list-style:none;}
+  .release li{
+    position:relative;padding-left:24px;margin-bottom:9px;color:var(--ink-soft);font-size:15.5px;
+  }
+  .release li::before{
+    content:"";position:absolute;left:2px;top:10px;width:7px;height:7px;
+    border:1.5px solid var(--gold);border-radius:50%;
+  }
+  .moment{
+    font-family:var(--serif);font-style:italic;font-size:16.5px;color:var(--indigo);
+    border-left:2px solid var(--gold-bright);padding:2px 0 2px 16px;margin:0;
+  }
+  .needs{
+    margin-top:18px;font-size:13.5px;color:var(--ink-soft);
+    background:rgba(156,122,43,.07);border:1px solid rgba(156,122,43,.2);
+    border-radius:9px;padding:11px 14px;
+  }
+  .needs b{color:var(--gold);font-weight:600;}
+
+  /* ---------- Timeline strip ---------- */
+  .timeline{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+    border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:4px;background:var(--card);
+  }
+  .tl{padding:20px 18px;border-right:1px solid var(--line);position:relative;}
+  .tl:last-child{border-right:none;}
+  .tl .he{font-family:var(--serif);direction:rtl;color:var(--gold);font-size:16px;margin-bottom:2px;}
+  .tl .nm{font-family:var(--serif);font-weight:700;font-size:16px;color:var(--ink);line-height:1.15;}
+  .tl .dt{font-family:var(--sans);font-size:13px;color:var(--ink-soft);margin-top:8px;}
+  .tl .bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,var(--gold),var(--gold-bright));opacity:.5;}
+
+  /* ---------- Dates note ---------- */
+  .note{
+    margin-top:42px;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:28px 30px;
+  }
+  .note h3{font-family:var(--serif);font-size:20px;margin:0 0 12px;color:var(--ink);}
+  .note p{margin:0 0 12px;color:var(--ink-soft);font-size:15.5px;max-width:64ch;}
+  .note p:last-child{margin-bottom:0;}
+
+  /* ---------- Footer ---------- */
+  footer{
+    margin-top:56px;border-top:1px solid var(--line-strong);
+    padding:30px 0 64px;color:var(--ink-soft);font-size:13.5px;
+    display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  }
+  footer .heb{font-family:var(--serif);direction:rtl;color:var(--gold);}
+
+  /* ---------- Motion ---------- */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  a{color:var(--gold);text-decoration:underline;text-underline-offset:2px;}
+  a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;border-radius:3px;}
+
+  @media (max-width:680px){
+    body{font-size:16px;}
+    .timeline{grid-template-columns:1fr 1fr;}
+    .tl:nth-child(2){border-right:none;}
+    .tl:nth-child(1),.tl:nth-child(2){border-bottom:1px solid var(--line);}
+    .release-top{flex-direction:column;}
+    .date-chip{text-align:left;}
+  }
+
+  @media print{
+    body{background:#fff;font-size:12pt;}
+    .hero{background:#26324c !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .reveal{opacity:1;transform:none;}
+    .release,.note,.timeline{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Siddur Lev Shalem · Digital Edition</p>
+      <h1>The Release Plan</h1>
+      <p class="heb">סִדּוּר לֵב שָׁלֵם</p>
+      <p>The digital Siddur is built in four steps. Each one is a complete, usable piece on its own — and each makes the next possible. This is what we are building, and when you can expect it.</p>
+      <span class="span">Plan as of <b>10 June 2026</b> · delivering through <b>late July</b></span>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section class="intro reveal">
+      <p>We don't build the whole app and reveal it at the end. We deliver it in slices, in the order that lets you and your community get value soonest — beginning with an app that opens to the right prayer and is readable the way each person reads, and ending with the quieter, personal things a Siddur carries.</p>
+      <p>The dates below are our <strong>current best estimates</strong>, shared openly. We treat them as a plan to keep honest, not a promise to defend — if anything moves, you'll hear it from us early, with the reason.</p>
+    </section>
+
+    <div class="label reveal">The four releases</div>
+
+    <!-- Foundation -->
+    <article class="release reveal">
+      <div class="release-top">
+        <div class="interlinear">
+          <div class="ord">א</div>
+          <div class="titles">
+            <div class="heb">יְסוֹד</div>
+            <p class="en">Foundation</p>
+            <div class="sub">The first complete app, end to end</div>
+          </div>
+        </div>
+        <div class="date-chip"><span class="k">Target</span><span class="d">25 June 2026</span></div>
+      </div>
+      <p class="lead">A working Siddur that knows the moment you open it.</p>
+      <ul>
+        <li>Open the app and it shows the right service — Shacharit, Mincha, or Arvit — for your time and place, with prayer times calculated for wherever you are.</li>
+        <li>Read in the format that suits you: Hebrew, Hebrew with transliteration, or Hebrew with English — paired line by line.</li>
+        <li>Choose how you read during onboarding, change it whenever you like, and the app remembers.</li>
+      </ul>
+      <p class="moment">The Rabbi opens the app in an unfamiliar hotel room before Shacharit — and simply begins. No second app for the times, no working out what today requires.</p>
+    </article>
+
+    <!-- Broader Rollout -->
+    <article class="release reveal">
+      <div class="release-top">
+        <div class="interlinear">
+          <div class="ord">ב</div>
+          <div class="titles">
+            <div class="heb">הֲלָכָה לְמַעֲשֶׂה</div>
+            <p class="en">Broader Rollout</p>
+            <div class="sub">The day's halachic variations, applied for you</div>
+          </div>
+        </div>
+        <div class="date-chip"><span class="k">Target</span><span class="d">8 July 2026</span></div>
+      </div>
+      <p class="lead">Not just a prayer on the screen — the <em>correct</em> prayer for today.</p>
+      <ul>
+        <li>The app applies the day's variations automatically: Taḥanun, Ya'aleh VeYavo, Hallel, Al HaNissim, the seasonal insertions (Mashiv HaRuaḥ · Tal uMatar), the Aseret Yemei Teshuvah substitutions, and the matriarchs in the Amidah.</li>
+        <li>Reach any service directly, reveal the commentary on a passage, and see where to bow in the Amidah.</li>
+      </ul>
+      <p class="moment">A less-fluent davener no longer has to ask whether today is a day for Ya'aleh VeYavo — the app already knows, and has placed it.</p>
+      <p class="needs"><b>To stay on track:</b> this release rests on the written halachic rule set from the Rabbi — which variations apply on which days. It is the one input most likely to move this date, so the earlier it's in hand, the safer 8 July becomes.</p>
+    </article>
+
+    <!-- Community Involvement -->
+    <article class="release reveal">
+      <div class="release-top">
+        <div class="interlinear">
+          <div class="ord">ג</div>
+          <div class="titles">
+            <div class="heb">קְהִלָּה</div>
+            <p class="en">Community Involvement</p>
+            <div class="sub">Finding where the community prays</div>
+          </div>
+        </div>
+        <div class="date-chip"><span class="k">Target</span><span class="d">15 July 2026</span></div>
+      </div>
+      <p class="lead">Prayer is not only private. The app helps you find the minyan.</p>
+      <ul>
+        <li>Find nearby Masorti synagogues, or search by city.</li>
+        <li>See addresses and service times, and call or share a listing in a single tap.</li>
+      </ul>
+      <p class="moment">Someone travelling, who needs a minyan to say Kaddish, can find where the community is gathering — from the app that's already open in their hand.</p>
+      <p class="needs"><b>To stay on track:</b> the finder is only as good as its data. It draws on the synagogue listing the Rabbi maintains, so keeping that source current keeps the feature trustworthy.</p>
+    </article>
+
+    <!-- Personal Context -->
+    <article class="release reveal">
+      <div class="release-top">
+        <div class="interlinear">
+          <div class="ord">ד</div>
+          <div class="titles">
+            <div class="heb">זִכָּרוֹן</div>
+            <p class="en">Personal Context</p>
+            <div class="sub">The people we carry with us</div>
+          </div>
+        </div>
+        <div class="date-chip"><span class="k">Target</span><span class="d">23 July 2026</span></div>
+      </div>
+      <p class="lead">The quiet, personal weight a Siddur has always held.</p>
+      <ul>
+        <li>Keep the names you remember, with the Hebrew-date conversion handled for you.</li>
+        <li>Receive a reminder three days before each Yahrzeit — time enough to arrange to be there.</li>
+      </ul>
+      <p class="moment">A Yahrzeit no longer slips by unmarked. The reminder arrives early enough that Kaddish can be said.</p>
+    </article>
+
+    <div class="label reveal">At a glance</div>
+
+    <div class="timeline reveal">
+      <div class="tl"><div class="he">יְסוֹד</div><div class="nm">Foundation</div><div class="dt">25 Jun</div><span class="bar"></span></div>
+      <div class="tl"><div class="he">הֲלָכָה</div><div class="nm">Broader Rollout</div><div class="dt">8 Jul</div><span class="bar"></span></div>
+      <div class="tl"><div class="he">קְהִלָּה</div><div class="nm">Community</div><div class="dt">15 Jul</div><span class="bar"></span></div>
+      <div class="tl"><div class="he">זִכָּרוֹן</div><div class="nm">Personal Context</div><div class="dt">23 Jul</div><span class="bar"></span></div>
+    </div>
+
+    <section class="note reveal">
+      <h3>How to read these dates</h3>
+      <p>Each release begins the moment the one before it ships, with the full team carrying straight through. The estimates are built from the work already scoped for each release, with testing time included.</p>
+      <p>Two of these dates depend partly on you: the halachic rule set behind <strong>Broader Rollout</strong>, and the synagogue data behind <strong>Community Involvement</strong>. Those are the inputs most likely to shift the plan — everything else is within our hands, and we'll keep you current either way.</p>
+    </section>
+
+    <footer>
+      <div>Siddur Lev Shalem — Digital Edition · Release plan, 10 June 2026</div>
+      <div class="heb">לֵב שָׁלֵם · a whole heart</div>
+    </footer>
+
+  </main>
+
+<script>
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    },{threshold:0.12});
+    els.forEach(function(e){io.observe(e);});
+  })();
+</script>
+</body>
+</html>
